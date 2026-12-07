@@ -1,12 +1,6 @@
 // Surveyor of the Drift — game loop and screen flow.
 // Wires world + render + input + audio together; owns no game rules itself.
 
-import { VIEW_W, VIEW_H } from './config.js';
-import { createWorld, update, scan, harvest, startMission, PHASE } from './world.js';
-import { render } from './render.js';
-import { createInput, bindInput } from './input.js';
-import { sfx, toggleMute } from './audio.js';
-import { applyShot } from './shots.js';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');

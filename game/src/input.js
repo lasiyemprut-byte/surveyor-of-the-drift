@@ -1,7 +1,7 @@
 // Surveyor of the Drift — keyboard + mouse input.
 // Keys are read per frame; Space/E fire once per press (edge-triggered).
 
-export function createInput() {
+function createInput() {
   return {
     thrust: false,
     left: false,
@@ -23,7 +23,7 @@ const KEYMAP = {
   ArrowDown: 'brake',
 };
 
-export function bindInput(input, onAction) {
+function bindInput(input, onAction) {
   window.addEventListener('keydown', (e) => {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) {
       e.preventDefault();

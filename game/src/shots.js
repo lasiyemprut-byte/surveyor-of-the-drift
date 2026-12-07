@@ -8,7 +8,6 @@
 //   mid:   ship scanning the Pale Anomaly at the chart edge.
 //   end:   mission complete: every site charted, cargo delivered at home.
 
-import { PHASE, log, startMission } from './world.js';
 
 function discover(world, id, text) {
   const site = world.sites.find((s) => s.id === id);
@@ -27,7 +26,7 @@ function harvestSite(world, id) {
   world.score += site.yield;
 }
 
-export function applyShot(world, name) {
+function applyShot(world, name) {
   if (!name) return false;
   startMission(world);
   world.time = 42; // a mission already under way, not a fresh launch

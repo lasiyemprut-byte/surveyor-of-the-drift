@@ -1,14 +1,14 @@
 // Surveyor of the Drift — tuning constants and site catalogue.
 // Every number here is a design decision of this game, not a copy.
 
-export const VIEW_W = 1280;
-export const VIEW_H = 800;
+var VIEW_W = 1280;
+var VIEW_H = 800;
 
 // The charted region is bigger than one screen; the camera follows the ship.
-export const WORLD_W = 3200;
-export const WORLD_H = 2000;
+var WORLD_W = 3200;
+var WORLD_H = 2000;
 
-export const SHIP = {
+var SHIP = {
   radius: 14,
   thrust: 260, // px/s^2 while thrusting
   turnRate: 3.4, // rad/s
@@ -21,7 +21,7 @@ export const SHIP = {
   cargoMax: 999,
 };
 
-export const MISSION = {
+var MISSION = {
   durationSec: 300, // mission clock; reaching 0 ends the run
   startFuel: 100,
   deliverBonus: 25, // score bonus per delivery trip home
@@ -29,7 +29,7 @@ export const MISSION = {
 
 // Sites worth reaching. x/y are world coordinates; yield is minerals on
 // first harvest; rarity grows with distance from Home Beacon (0,0 is home).
-export const SITES = [
+var SITES = [
   {
     id: 'verdant',
     name: 'Verdant',
@@ -92,12 +92,12 @@ export const SITES = [
   },
 ];
 
-export const HOME = {
+var HOME = {
   name: 'Beacon Home',
   x: 320, y: 1000, radius: 46,
   color: '#ffd75e', accent: '#fff3c4',
   refuelRate: 40, // fuel per second while docked
 };
 
-export const ASTEROID_COUNT = 90;
-export const STAR_COUNT = 260;
+var ASTEROID_COUNT = 90;
+var STAR_COUNT = 260;

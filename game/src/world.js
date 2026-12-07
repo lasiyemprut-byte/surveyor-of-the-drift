@@ -1,17 +1,15 @@
 // Surveyor of the Drift — world state: ship physics, sites, resources, log.
 // One module owns the rules; rendering lives in render.js, input in input.js.
 
-import { SHIP, SITES, HOME, MISSION, WORLD_W, WORLD_H, ASTEROID_COUNT, STAR_COUNT } from './config.js';
-import { mulberry32, range } from './random.js';
 
-export const PHASE = {
+var PHASE = {
   TITLE: 'title',
   FLYING: 'flying',
   OVER: 'over', // mission clock ran out or fuel hit zero far from home
   DONE: 'done', // every site surveyed and cargo delivered
 };
 
-export function createWorld() {
+function createWorld() {
   const rand = mulberry32(20261204);
   const stars = [];
   for (let i = 0; i < STAR_COUNT; i++) {
@@ -66,18 +64,18 @@ export function createWorld() {
   };
 }
 
-export function log(world, text) {
+function log(world, text) {
   world.log.unshift(text);
   if (world.log.length > 7) world.log.length = 7;
 }
 
-export function announce(world, text) {
+function announce(world, text) {
   world.message = text;
   world.messageAt = world.time;
   log(world, text);
 }
 
-export function nearestSite(world, maxDist) {
+function nearestSite(world, maxDist) {
   let best = null;
   let bestD = maxDist;
   for (const s of world.sites) {
@@ -87,13 +85,13 @@ export function nearestSite(world, maxDist) {
   return best ? { site: best, dist: bestD } : null;
 }
 
-export function homeDistance(world) {
+function homeDistance(world) {
   return Math.hypot(world.home.x - world.ship.x, world.home.y - world.ship.y);
 }
 
 // --- actions ---------------------------------------------------------------
 
-export function scan(world) {
+function scan(world) {
   if (world.phase !== PHASE.FLYING) return;
   const found = nearestSite(world, SHIP.scanRange + 40);
   world.scanFlash = 1;
@@ -112,7 +110,7 @@ export function scan(world) {
   announce(world, `Discovered: ${site.name} — ${site.blurb}`);
 }
 
-export function harvest(world) {
+function harvest(world) {
   if (world.phase !== PHASE.FLYING) return;
   const found = nearestSite(world, SHIP.collectRange + 40);
   if (!found) {
@@ -136,7 +134,7 @@ export function harvest(world) {
 
 // --- per-frame update ------------------------------------------------------
 
-export function update(world, input, dt) {
+function update(world, input, dt) {
   if (world.phase === PHASE.TITLE || world.phase === PHASE.OVER || world.phase === PHASE.DONE) return;
   world.time += dt;
   world.clock -= dt;
@@ -170,10 +168,14 @@ export function update(world, input, dt) {
   if (world.scanFlash > 0) world.scanFlash = Math.max(0, world.scanFlash - dt * 1.5);
   for (const a of world.asteroids) a.rot += a.spin * dt;
 
-  // Docking at home: refuel, and bank cargo for score.
+  // Docking at home: refuel, and bank cargo for score. The dock's tractor
+  // catches the ship outright: velocity drops to zero while docked, so a
+  // fast arrival still docks instead of sliding through the zone.
   const hd = homeDistance(world);
   world.docked = hd < world.home.radius + 30;
   if (world.docked) {
+    ship.vx = 0;
+    ship.vy = 0;
     if (world.fuel < SHIP.fuelMax) {
       world.fuel = Math.min(SHIP.fuelMax, world.fuel + HOME.refuelRate * dt);
     }
@@ -208,7 +210,7 @@ export function update(world, input, dt) {
   }
 }
 
-export function startMission(world) {
+function startMission(world) {
   world.phase = PHASE.FLYING;
   world.time = 0;
   world.clock = MISSION.durationSec;

@@ -3,7 +3,7 @@
 // playthrough charts the same region — the drift is a real place, not noise.
 
 // mulberry32: a small deterministic PRNG.
-export function mulberry32(seed) {
+function mulberry32(seed) {
   let a = seed >>> 0;
   return function next() {
     a |= 0;
@@ -14,10 +14,10 @@ export function mulberry32(seed) {
   };
 }
 
-export function range(rand, min, max) {
+function range(rand, min, max) {
   return min + rand() * (max - min);
 }
 
-export function pick(rand, items) {
+function pick(rand, items) {
   return items[Math.floor(rand() * items.length)];
 }

@@ -3,8 +3,6 @@
 // resource figures + discovery log. The HUD is drawn on the canvas so the
 // screenshot always carries it.
 
-import { VIEW_W, VIEW_H, WORLD_W, WORLD_H, SHIP, SITES } from './config.js';
-import { PHASE } from './world.js';
 
 function camera(world) {
   const x = Math.max(0, Math.min(WORLD_W - VIEW_W, world.ship.x - VIEW_W / 2));
@@ -235,6 +233,7 @@ function bar(ctx, x, y, w, h, frac, color, label, text) {
 }
 
 function drawHud(ctx, world) {
+  ctx.textAlign = 'left';
   // Top strip.
   ctx.fillStyle = 'rgba(4, 8, 20, 0.78)';
   ctx.fillRect(0, 0, VIEW_W, 64);
@@ -307,7 +306,12 @@ function drawHud(ctx, world) {
   ctx.font = '12px monospace';
   world.log.forEach((line, i) => {
     ctx.fillStyle = i === 0 ? '#ffffff' : '#b9c8e4';
-    ctx.fillText(line.slice(0, 62), lx + 10, ly + 18 + (i + 1) * 18);
+    // Truncate by measured width: the headless font may be wider than monospace.
+    let shown = line;
+    while (shown.length > 4 && ctx.measureText(shown).width > lw - 24) {
+      shown = shown.slice(0, -1);
+    }
+    ctx.fillText(shown, lx + 10, ly + 18 + (i + 1) * 18);
   });
 
   // Transient announcement, centre-top under the strip.
@@ -361,7 +365,7 @@ function drawEnd(ctx, world) {
   ctx.textAlign = 'left';
 }
 
-export function render(ctx, world) {
+function render(ctx, world) {
   ctx.fillStyle = '#04061a';
   ctx.fillRect(0, 0, VIEW_W, VIEW_H);
   const cam = camera(world);

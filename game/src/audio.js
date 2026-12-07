@@ -1,20 +1,20 @@
 // Surveyor of the Drift — procedural WebAudio bleeps. No audio files:
 // every sound is synthesized, so the game stays offline and self-contained.
 
-let ctx = null;
+let actx = null;
 let muted = false;
 
 function audio() {
-  if (!ctx) {
+  if (!actx) {
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
-      ctx = new AC();
+      actx = new AC();
     } catch {
       return null;
     }
   }
-  if (ctx && ctx.state === 'suspended') ctx.resume();
-  return ctx;
+  if (actx && actx.state === 'suspended') actx.resume();
+  return actx;
 }
 
 function tone(freq, dur, type, gain, when = 0) {
@@ -34,7 +34,7 @@ function tone(freq, dur, type, gain, when = 0) {
   osc.stop(t + dur + 0.02);
 }
 
-export const sfx = {
+var sfx = {
   scan() { tone(880, 0.35, 'sine', 0.12); tone(1320, 0.3, 'sine', 0.08, 0.08); },
   harvest() { tone(523, 0.15, 'triangle', 0.14); tone(784, 0.2, 'triangle', 0.14, 0.1); },
   dock() { tone(392, 0.2, 'sine', 0.12); tone(523, 0.25, 'sine', 0.12, 0.12); },
@@ -42,7 +42,7 @@ export const sfx = {
   launch() { tone(330, 0.3, 'sawtooth', 0.06); tone(494, 0.35, 'sawtooth', 0.06, 0.12); },
 };
 
-export function toggleMute() {
+function toggleMute() {
   muted = !muted;
   return muted;
 }
